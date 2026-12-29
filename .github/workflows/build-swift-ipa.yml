@@ -1,0 +1,39 @@
+name: Build Native 3D IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen & Generate Project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Archive Unsigned
+        run: |
+          xcodebuild archive \
+            -project Game3D.xcodeproj \
+            -scheme Game3D \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath $PWD/build/Game3D.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -r $PWD/build/Game3D.xcarchive/Products/Applications/*.app Payload/
+          zip -r Game3D-unsigned.ipa Payload
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Game3D-IPA
+          path: Game3D-unsigned.ipa
