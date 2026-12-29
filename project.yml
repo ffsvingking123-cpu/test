@@ -1,0 +1,14 @@
+name: Game3D
+options:
+  bundleIdPrefix: com.myname
+targets:
+  Game3D:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - Sources
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.myname.game3d
+      INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
